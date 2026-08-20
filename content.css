@@ -1,0 +1,23 @@
+span.inn-to-b24-mark {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  color: inherit;
+}
+
+span.inn-to-b24-mark:hover {
+  background: rgba(47, 198, 246, 0.22);
+}
+
+#inn-to-b24-host {
+  all: initial;
+  position: fixed;
+  z-index: 2147483646;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}

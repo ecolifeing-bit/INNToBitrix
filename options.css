@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font: 14px/1.5 "Segoe UI", "Open Sans", sans-serif;
+  color: #1c1f23;
+  background: #f5f7fa;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 28px 0 8px;
+}
+
+.lead,
+.hint {
+  color: #525c69;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 16px 0 6px;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #dfe3e6;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.hint {
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.preview {
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #dfe3e6;
+  border-radius: 6px;
+  word-break: break-all;
+  font-size: 13px;
+}
+
+.status {
+  margin-top: 12px;
+  color: #1e8a4c;
+  font-weight: 600;
+}
+
+.row {
+  margin-top: 18px;
+}
+
+button {
+  background: #2fc6f6;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+code {
+  font-size: 12px;
+}
+
+ol {
+  padding-left: 20px;
+}

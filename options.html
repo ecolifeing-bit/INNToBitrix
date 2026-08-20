@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИНН → Битрикс — настройки</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>ИНН → Битрикс Реестр</h1>
+    <p class="lead">Расширение подчёркивает ИНН на страницах. По клику открывается Реестр из меню Битрикс (вкладка Клиенты) и в поиск подставляется этот ИНН.</p>
+
+    <label for="registry-url">Адрес Реестра</label>
+    <input id="registry-url" type="url" placeholder="https://company.bitrix24.ru/marketplace/app/15/" autocomplete="off">
+    <p class="hint">Откройте Реестр из меню Битрикс и скопируйте адрес из строки браузера. Нужен путь вида <code>/marketplace/app/число/</code> — не <code>/marketplace/view/…</code>.</p>
+
+    <p id="preview" class="preview" hidden></p>
+    <p id="status" class="status" hidden></p>
+
+    <div class="row">
+      <button type="button" id="save">Сохранить</button>
+    </div>
+
+    <h2>Как установить расширение</h2>
+    <ol>
+      <li>Откройте <code>chrome://extensions</code></li>
+      <li>Включите «Режим разработчика»</li>
+      <li>Нажмите «Загрузить распакованное» и выберите папку <code>INNToBitrix</code></li>
+      <li>На этой странице нажмите «Обновить» у расширения после обновления файлов</li>
+    </ol>
+  </main>
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
