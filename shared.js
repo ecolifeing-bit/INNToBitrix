@@ -1,4 +1,4 @@
-/** Общие настройки и URL Реестра. */
+/** Общие настройки, URL и разбор ИНН. */
 
 var INN_TO_B24_DEFAULTS = {
   registryUrl: '',
@@ -80,9 +80,43 @@ function innToB24SetPendingInn(inn, cb) {
 
 function innToB24IsGoogleSheetsPage() {
   return (
-    /(?:^|\.)docs\.google\.com$/i.test(location.hostname) &&
-    location.pathname.indexOf('/spreadsheets/') === 0
+    /(?:^|\.)(?:docs|spreadsheets)\.google\.com$/i.test(location.hostname) &&
+    /\/spreadsheets\//.test(location.pathname || '')
   );
+}
+
+function innToB24ParseSheetLocation(loc) {
+  loc = loc || location;
+  var path = String(loc.pathname || '');
+  var m = path.match(/\/spreadsheets\/(?:u\/(\d+)\/)?d\/([a-zA-Z0-9-_]+)/);
+  if (!m) return null;
+  var gid = '';
+  var gm =
+    String(loc.hash || '').match(/gid=(\d+)/) ||
+    String(loc.search || '').match(/[?&]gid=(\d+)/);
+  if (gm) gid = gm[1];
+  return {
+    user: m[1] || '',
+    id: m[2],
+    gid: gid
+  };
+}
+
+function innToB24SheetDataUrls(info) {
+  if (!info || !info.id) return [];
+  var prefixes = [];
+  if (info.user !== '') prefixes.push('/spreadsheets/u/' + info.user + '/d/');
+  prefixes.push('/spreadsheets/d/');
+  var gid = encodeURIComponent(info.gid || '0');
+  var urls = [];
+  prefixes.forEach(function (prefix) {
+    var base = 'https://docs.google.com' + prefix + info.id;
+    urls.push(base + '/export?format=tsv&gid=' + gid);
+    urls.push(base + '/export?format=csv&gid=' + gid);
+    urls.push(base + '/gviz/tq?tqx=out:csv&headers=0&gid=' + gid);
+    urls.push(base + '/gviz/tq?tqx=out:json&headers=0&gid=' + gid);
+  });
+  return urls;
 }
 
 function innToB24ValidateInn10(inn) {
@@ -133,17 +167,20 @@ function innToB24FindInns(text) {
 function innToB24ExtractInns(text) {
   var seen = {};
   var out = [];
+  function add(inn) {
+    if (!inn || seen[inn] || !innToB24IsValidInn(inn)) return;
+    seen[inn] = true;
+    out.push(inn);
+  }
   function addFrom(src) {
     innToB24FindInns(src).forEach(function (hit) {
-      if (seen[hit.inn]) return;
-      seen[hit.inn] = true;
-      out.push(hit.inn);
+      add(hit.inn);
     });
   }
   var raw = String(text == null ? '' : text);
   addFrom(raw);
   var compact = raw.replace(/[\s\-]/g, '');
   if (compact && compact !== raw) addFrom(compact);
+  if (/^\d{9}$/.test(compact)) add('0' + compact);
   return out;
 }
-

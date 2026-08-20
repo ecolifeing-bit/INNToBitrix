@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "ИНН → Битрикс Реестр",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "description": "Подчёркивает ИНН на странице. По клику — ссылка в Реестр Bitrix24 (вкладка Клиенты, поиск по этому ИНН).",
-  "permissions": ["storage"],
+  "permissions": ["storage", "clipboardRead"],
+  "host_permissions": ["https://docs.google.com/*"],
   "options_page": "options.html",
   "action": {
     "default_title": "ИНН → Битрикс",
@@ -28,7 +29,15 @@
     },
     {
       "matches": ["https://docs.google.com/spreadsheets/*"],
-      "js": ["shared.js", "sheets.js"],
+      "js": ["sheets_hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://docs.google.com/spreadsheets/*"],
+      "js": ["shared.js", "sheets_overlay.js"],
+      "css": ["content.css"],
       "run_at": "document_idle",
       "all_frames": false
     }

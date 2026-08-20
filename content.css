@@ -10,6 +10,27 @@ span.inn-to-b24-mark:hover {
   background: rgba(47, 198, 246, 0.22);
 }
 
+span.inn-to-b24-mark.inn-to-b24-mark--overlay {
+  position: fixed;
+  box-sizing: border-box;
+  padding: 0;
+  border-bottom: 2px solid #2066b0;
+  background: rgba(47, 198, 246, 0.18);
+  pointer-events: auto;
+  z-index: 250;
+}
+
+#inn-to-b24-sheets-marks {
+  position: fixed;
+  z-index: 250;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
 #inn-to-b24-host {
   all: initial;
   position: fixed;
